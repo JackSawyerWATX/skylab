@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skylab - America's First Space Station</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loading-content">
+            <h2>Loading Skylab Mission...</h2>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>SKYLAB</h1>
+                <span>1973-1979</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#mission">Mission</a></li>
+                <li><a href="#timeline">Timeline</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+            </ul>
+        </nav>
+
+        <!-- Three.js Canvas -->
+        <canvas id="three-canvas"></canvas>
+
+        <!-- Hero Content -->
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">SKYLAB</h1>
+                <h2 class="hero-subtitle">America's First Space Station</h2>
+                <p class="hero-description">
+                    Experience the pioneering spirit of Skylab, NASA's first space station that orbited Earth from 1973 to 1979, 
+                    advancing our understanding of space science and human spaceflight.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="focusOnSkylab()">Focus on Skylab</button>
+                    <button class="btn btn-secondary" onclick="toggleAnimation()">Pause Animation</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Panel -->
+        <div class="info-panel">
+            <div class="mission-stats">
+                <div class="stat">
+                    <h3>171</h3>
+                    <p>Days in Orbit</p>
+                </div>
+                <div class="stat">
+                    <h3>434</h3>
+                    <p>Kilometers Altitude</p>
+                </div>
+                <div class="stat">
+                    <h3>3</h3>
+                    <p>Crewed Missions</p>
+                </div>
+                <div class="stat">
+                    <h3>9</h3>
+                    <p>Astronauts</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-panel">
+            <h3>Scene Controls</h3>
+            <div class="control-group">
+                <label>Animation Speed:</label>
+                <input type="range" id="speed-slider" min="0.1" max="3" step="0.1" value="1">
+                <span id="speed-value">1.0x</span>
+            </div>
+            <div class="control-group">
+                <label>Earth Rotation:</label>
+                <input type="checkbox" id="earth-rotation" checked>
+            </div>
+        </div>
+
+        <!-- Mission Info -->
+        <section class="mission-info section-page" id="mission">
+            <button class="close-btn" onclick="closePage('mission')">&times;</button>
+            <div class="container">
+                <h2>The Skylab Mission</h2>
+                
+                <!-- Mission Overview -->
+                <div class="mission-overview">
+                    <h3>America's First Space Station</h3>
+                    <p>Skylab was the United States' first space station, designed to prove that humans could live and work in space for extended periods. Operating from 1973 to 1974, it served as a laboratory for scientific experiments, Earth observations, and solar studies, laying the groundwork for future space stations like the International Space Station.</p>
+                </div>
+
+                <!-- Basic Stats -->
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3>Launch</h3>
+                        <p>May 14, 1973</p>
+                        <small>Launched aboard the last Saturn V rocket</small>
+                    </div>
+                    <div class="info-card">
+                        <h3>Mass</h3>
+                        <p>77,088 kg</p>
+                        <small>Including the Apollo Telescope Mount</small>
+                    </div>
+                    <div class="info-card">
+                        <h3>Dimensions</h3>
+                        <p>36.1m length</p>
+                        <small>Largest object in orbit at the time</small>
+                    </div>
+                    <div class="info-card">
+                        <h3>Deorbit</h3>
+                        <p>July 11, 1979</p>
+                        <small>Fell over Western Australia</small>
+                    </div>
+                </div>
+
+                <!-- Scientific Purposes -->
+                <div class="mission-section">
+                    <h3>Scientific Objectives</h3>
+                    <div class="purpose-grid">
+                        <div class="purpose-card">
+                            <h4>🔬 Medical Research</h4>
+                            <p><strong>Purpose:</strong> Study effects of long-duration spaceflight on human physiology</p>
+                            <ul>
+                                <li>Bone density loss and muscle atrophy</li>
+                                <li>Cardiovascular deconditioning</li>
+                                <li>Space motion sickness adaptation</li>
+                                <li>Psychological effects of isolation</li>
+                            </ul>
+                            <div class="achievement">Achievement: Established medical protocols for future long-duration missions</div>
+                        </div>
+                        
+                        <div class="purpose-card">
+                            <h4>☀️ Solar Astronomy</h4>
+                            <p><strong>Purpose:</strong> Observe the Sun without atmospheric interference</p>
+                            <ul>
+                                <li>Solar flare monitoring and prediction</li>
+                                <li>Coronal mass ejection studies</li>
+                                <li>Solar cycle observation</li>
+                                <li>X-ray and ultraviolet solar imaging</li>
+                            </ul>
+                            <div class="achievement">Achievement: Over 127,000 solar photographs taken</div>
+                        </div>
+
+                        <div class="purpose-card">
+                            <h4>🌍 Earth Observation</h4>
+                            <p><strong>Purpose:</strong> Study Earth's resources, weather, and environmental changes</p>
+                            <ul>
+                                <li>Agricultural crop monitoring</li>
+                                <li>Ocean current mapping</li>
+                                <li>Geological surveys</li>
+                                <li>Weather pattern analysis</li>
+                            </ul>
+                            <div class="achievement">Achievement: 45,000 Earth photographs for resource management</div>
+                        </div>
+
+                        <div class="purpose-card">
+                            <h4>🧪 Materials Science</h4>
+                            <p><strong>Purpose:</strong> Utilize microgravity for materials research</p>
+                            <ul>
+                                <li>Crystal growth experiments</li>
+                                <li>Metal alloy formation</li>
+                                <li>Protein crystallization</li>
+                                <li>Fluid dynamics studies</li>
+                            </ul>
+                            <div class="achievement">Achievement: Pioneered space-based manufacturing techniques</div>
+                        </div>
+
+                        <div class="purpose-card">
+                            <h4>🌌 Astronomy</h4>
+                            <p><strong>Purpose:</strong> Observe celestial objects without atmospheric distortion</p>
+                            <ul>
+                                <li>Star formation studies</li>
+                                <li>Galaxy mapping</li>
+                                <li>Comet Kohoutek observations</li>
+                                <li>Deep space photography</li>
+                            </ul>
+                            <div class="achievement">Achievement: First comprehensive space-based astronomical survey</div>
+                        </div>
+
+                        <div class="purpose-card">
+                            <h4>🛠️ Technology Testing</h4>
+                            <p><strong>Purpose:</strong> Test technologies for future space missions</p>
+                            <ul>
+                                <li>Life support system validation</li>
+                                <li>Spacewalk procedures</li>
+                                <li>Spacecraft maintenance techniques</li>
+                                <li>Long-term equipment reliability</li>
+                            </ul>
+                            <div class="achievement">Achievement: Validated technologies used on Space Shuttle and ISS</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission Statistics -->
+                <div class="mission-section">
+                    <h3>Mission Achievements</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">171</div>
+                            <div class="stat-label">Days in Operation</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">3</div>
+                            <div class="stat-label">Crewed Missions</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">9</div>
+                            <div class="stat-label">Astronauts Total</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">2,000+</div>
+                            <div class="stat-label">Experiments Conducted</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">175,000+</div>
+                            <div class="stat-label">Photographs Taken</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">84</div>
+                            <div class="stat-label">Days (Longest Mission)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historical Significance -->
+                <div class="mission-section">
+                    <h3>Historical Impact</h3>
+                    <div class="impact-grid">
+                        <div class="impact-card">
+                            <h4>Bridge to the Future</h4>
+                            <p>Skylab served as the crucial link between the Apollo lunar program and the Space Shuttle era. It demonstrated that the United States could successfully operate long-duration space missions and maintain human presence in orbit.</p>
+                        </div>
+                        <div class="impact-card">
+                            <h4>International Cooperation</h4>
+                            <p>The mission laid groundwork for future international partnerships in space, including the Apollo-Soyuz Test Project and eventually the International Space Station program.</p>
+                        </div>
+                        <div class="impact-card">
+                            <h4>Scientific Foundation</h4>
+                            <p>Research conducted on Skylab directly contributed to medical countermeasures, life support systems, and operational procedures still used on the International Space Station today.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery-section section-page" id="gallery">
+            <button class="close-btn" onclick="closePage('gallery')">&times;</button>
+            <div class="container">
+                <h2>Skylab Photo Gallery</h2>
+                <p class="gallery-intro">A visual journey through America's first space station - from conception to conclusion</p>
+
+                <!-- Design & Development -->
+                <div class="gallery-category">
+                    <h3>🏗️ Design & Development (1969-1973)</h3>
+                    <div class="photo-grid">
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">📐</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Initial Skylab Concept</h4>
+                                <p>Early NASA sketches showing the orbital workshop design concept using a converted Saturn S-IVB stage.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🔧</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Workshop Assembly</h4>
+                                <p>Technicians working on the orbital workshop module at McDonnell Douglas facilities in 1971.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🏭</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Manufacturing Floor</h4>
+                                <p>The massive Skylab components being assembled at the Michoud Assembly Facility in New Orleans.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">📡</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Apollo Telescope Mount</h4>
+                                <p>The ATM solar observatory being integrated with its array of solar instruments and cameras.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">⚙️</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Docking Adapter</h4>
+                                <p>The multiple docking adapter that would connect Apollo spacecraft to the orbital workshop.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Launch Operations -->
+                <div class="gallery-category">
+                    <h3>🚀 Launch Operations (May 1973)</h3>
+                    <div class="photo-grid">
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🌅</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Saturn V on Pad 39A</h4>
+                                <p>The final Saturn V rocket carrying Skylab 1 stands ready for launch at Kennedy Space Center.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🔥</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Liftoff - May 14, 1973</h4>
+                                <p>Saturn V launches Skylab into orbit, marking the beginning of America's space station era.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">⚡</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Damaged Solar Panel</h4>
+                                <p>Ground controllers assess the damage to Skylab's solar arrays caused during launch ascent.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🛰️</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Skylab in Orbit</h4>
+                                <p>First photographs of Skylab in Earth orbit, showing the missing solar wing and debris.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🔧</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Emergency Preparations</h4>
+                                <p>NASA teams rapidly develop repair procedures for the damaged space station.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crew Operations -->
+                <div class="gallery-category">
+                    <h3>👨‍🚀 Crew Operations & Daily Life</h3>
+                    <div class="photo-grid">
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🚀</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Skylab 2 Crew Launch</h4>
+                                <p>Conrad, Kerwin, and Weitz launch aboard Apollo CSM to repair and activate Skylab.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🔧</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>First Spacewalk Repair</h4>
+                                <p>Pete Conrad and Paul Weitz perform the dramatic solar wing deployment spacewalk.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🏠</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Inside the Workshop</h4>
+                                <p>Astronauts floating in the spacious orbital workshop, larger than any previous spacecraft.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🍽️</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Dining in Microgravity</h4>
+                                <p>Crew members demonstrate eating and food preparation in the zero-gravity environment.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">😴</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Sleep Quarters</h4>
+                                <p>Individual crew quarters showing sleeping arrangements and personal storage space.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🏃‍♂️</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Exercise Equipment</h4>
+                                <p>Astronaut using the bicycle ergometer to maintain physical fitness during long-duration flight.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🚿</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Personal Hygiene Station</h4>
+                                <p>The first space shower system, though later abandoned for wet wipes due to water control issues.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scientific Experiments -->
+                <div class="gallery-category">
+                    <h3>🔬 Scientific Experiments & Research</h3>
+                    <div class="photo-grid">
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">☀️</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Solar Observatory Operations</h4>
+                                <p>Astronaut operating the Apollo Telescope Mount controls to study solar activity.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🔥</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Solar Flare Photography</h4>
+                                <p>Spectacular images of solar flares captured by Skylab's specialized solar instruments.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🌍</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Earth Resources Photography</h4>
+                                <p>Astronaut using handheld cameras to photograph Earth's surface for geological studies.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🧪</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Materials Processing</h4>
+                                <p>Crystal growth experiments taking advantage of the microgravity environment.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">💊</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Medical Experiments</h4>
+                                <p>Crew member conducting medical tests to study the effects of long-duration spaceflight.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🕷️</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Biological Experiments</h4>
+                                <p>Famous spider web experiments studying how arachnids adapt to weightlessness.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🌌</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Comet Kohoutek</h4>
+                                <p>Skylab's observations of Comet Kohoutek, providing unique space-based astronomical data.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission Progression -->
+                <div class="gallery-category">
+                    <h3>📅 Mission Progression</h3>
+                    <div class="photo-grid">
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🥇</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Skylab 2 Crew</h4>
+                                <p>Conrad, Kerwin, and Weitz - the first crew to inhabit America's space station (28 days).</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🥈</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Skylab 3 Crew</h4>
+                                <p>Bean, Garriott, and Lousma during their record-breaking 59-day mission.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🥉</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Skylab 4 Crew</h4>
+                                <p>Carr, Gibson, and Pogue - the final crew's historic 84-day endurance mission.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🎯</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Precision Docking</h4>
+                                <p>Apollo Command Module approaching Skylab for docking during one of the crew rotations.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🔄</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Crew Handover</h4>
+                                <p>Briefing materials and procedures passed between consecutive Skylab crews.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final Operations -->
+                <div class="gallery-category">
+                    <h3>🏁 Final Operations & Departure</h3>
+                    <div class="photo-grid">
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">📋</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Final Experiments</h4>
+                                <p>The Skylab 4 crew completing the last scientific experiments before station deactivation.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🧹</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Station Deactivation</h4>
+                                <p>Crew members securing equipment and preparing Skylab for unmanned operations.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">👋</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Final Farewell</h4>
+                                <p>The last astronauts leaving Skylab - Carr, Gibson, and Pogue departing February 8, 1974.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🌊</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Splashdown Recovery</h4>
+                                <p>The final Apollo Command Module splashing down in the Pacific, ending the Skylab era.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🛰️</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Abandoned Station</h4>
+                                <p>Skylab continuing to orbit unmanned, awaiting potential Space Shuttle reboost missions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reentry & Legacy -->
+                <div class="gallery-category">
+                    <h3>🔥 Reentry & Debris Recovery</h3>
+                    <div class="photo-grid">
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">📉</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Orbital Decay Tracking</h4>
+                                <p>NASA charts showing Skylab's declining orbit throughout the late 1970s.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">💥</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Reentry Fireball</h4>
+                                <p>Dramatic photographs of Skylab breaking up over the Indian Ocean on July 11, 1979.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🗺️</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Debris Field Map</h4>
+                                <p>Map showing where Skylab debris fell across Western Australia near Esperance.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🔍</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Search Teams</h4>
+                                <p>Australian teams searching the Outback for pieces of the fallen space station.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">⚙️</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Recovered Oxygen Tank</h4>
+                                <p>One of the large oxygen tanks found intact in the Australian desert.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🏛️</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Museum Displays</h4>
+                                <p>Skylab debris pieces now displayed in museums, including the U.S. Space & Rocket Center.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Legacy Images -->
+                <div class="gallery-category">
+                    <h3>🏆 Legacy & Impact</h3>
+                    <div class="photo-grid">
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🛸</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Space Shuttle Era</h4>
+                                <p>How Skylab's lessons directly influenced Space Shuttle and ISS design concepts.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🌐</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>International Space Station</h4>
+                                <p>The ISS using life support systems and operational procedures pioneered by Skylab.</p>
+                            </div>
+                        </div>
+                        <div class="photo-item">
+                            <div class="photo-placeholder">
+                                <div class="photo-icon">🎖️</div>
+                            </div>
+                            <div class="photo-caption">
+                                <h4>Crew Recognition</h4>
+                                <p>Skylab astronauts receiving honors for their contributions to space exploration.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="timeline-section section-page" id="timeline">
+            <button class="close-btn" onclick="closePage('timeline')">&times;</button>
+            <div class="container">
+                <h2>Skylab Timeline</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">1965-1969</div>
+                        <div class="timeline-content">
+                            <h3>Inception & Development</h3>
+                            <p>The Apollo Applications Program (AAP) was conceived to utilize surplus Apollo hardware. The Orbital Workshop concept evolved from a "wet workshop" (fueled S-IVB stage) to a "dry workshop" (pre-fitted on ground). NASA approved the Skylab configuration in 1969.</p>
+                            <ul>
+                                <li><strong>1965:</strong> Initial AAP studies began</li>
+                                <li><strong>1967:</strong> Wet workshop concept approved</li>
+                                <li><strong>1969:</strong> Switched to dry workshop design</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">1970-1973</div>
+                        <div class="timeline-content">
+                            <h3>Construction & Assembly</h3>
+                            <p>Skylab was built using a converted Saturn V S-IVB third stage as the main Orbital Workshop. The station included the Apollo Telescope Mount (ATM), Multiple Docking Adapter (MDA), and Airlock Module (AM). Final assembly occurred at Kennedy Space Center.</p>
+                            <ul>
+                                <li><strong>1970:</strong> Primary structure construction begins</li>
+                                <li><strong>1971:</strong> Major components integrated</li>
+                                <li><strong>1972:</strong> Final assembly and testing</li>
+                                <li><strong>Early 1973:</strong> Pre-launch preparations</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">May 14, 1973</div>
+                        <div class="timeline-content">
+                            <h3>Launch - Skylab 1</h3>
+                            <p>Skylab launched on the final Saturn V rocket (SA-513) from Kennedy Space Center. During ascent, vibrations caused the meteoroid shield to tear away, taking one solar panel with it and jamming the other. Despite these critical failures, the station reached orbit successfully.</p>
+                            <ul>
+                                <li><strong>Launch Time:</strong> 17:30 UTC</li>
+                                <li><strong>Mission:</strong> Unmanned station deployment</li>
+                                <li><strong>Crisis:</strong> Major structural damage during launch</li>
+                                <li><strong>Status:</strong> Station operational but compromised</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">May 25, 1973</div>
+                        <div class="timeline-content">
+                            <h3>First Crew - Skylab 2</h3>
+                            <p>The first crew launched on a rescue mission to repair the damaged station. They successfully deployed a makeshift thermal shield and freed the jammed solar panel, making Skylab fully operational.</p>
+                            <div class="crew-info">
+                                <h4>Crew Members:</h4>
+                                <ul>
+                                    <li><strong>Pete Conrad</strong> - Commander</li>
+                                    <li><strong>Paul Weitz</strong> - Pilot</li>
+                                    <li><strong>Joseph Kerwin</strong> - Science Pilot (First physician in space)</li>
+                                </ul>
+                                <p><strong>Mission Duration:</strong> 28 days (May 25 - June 22, 1973)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">July 28, 1973</div>
+                        <div class="timeline-content">
+                            <h3>Second Crew - Skylab 3</h3>
+                            <p>The second crew conducted extensive scientific experiments and performed the first EVA from the station. They set a new space endurance record and conducted solar astronomy observations.</p>
+                            <div class="crew-info">
+                                <h4>Crew Members:</h4>
+                                <ul>
+                                    <li><strong>Alan Bean</strong> - Commander</li>
+                                    <li><strong>Jack Lousma</strong> - Pilot</li>
+                                    <li><strong>Owen Garriott</strong> - Science Pilot</li>
+                                </ul>
+                                <p><strong>Mission Duration:</strong> 59 days (July 28 - September 25, 1973)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">November 16, 1973</div>
+                        <div class="timeline-content">
+                            <h3>Third Crew - Skylab 4</h3>
+                            <p>The final and longest Skylab mission. The crew conducted extensive Earth observations, solar studies, and medical experiments. They also observed Comet Kohoutek and set a space endurance record that stood for years.</p>
+                            <div class="crew-info">
+                                <h4>Crew Members:</h4>
+                                <ul>
+                                    <li><strong>Gerald Carr</strong> - Commander</li>
+                                    <li><strong>William Pogue</strong> - Pilot</li>
+                                    <li><strong>Edward Gibson</strong> - Science Pilot</li>
+                                </ul>
+                                <p><strong>Mission Duration:</strong> 84 days (November 16, 1973 - February 8, 1974)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">February 8, 1974</div>
+                        <div class="timeline-content">
+                            <h3>Station Evacuation</h3>
+                            <p>The Skylab 4 crew completed the final mission and evacuated the station. Before departure, they boosted Skylab to a higher orbit (435 km) hoping a Space Shuttle mission could later reboost it. The station was left in standby mode with all systems powered down.</p>
+                            <ul>
+                                <li><strong>Final Activities:</strong> Equipment stowage and orbit boost</li>
+                                <li><strong>Planned Return:</strong> Space Shuttle rescue mission</li>
+                                <li><strong>Station Status:</strong> Unmanned but operational</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-date">July 11, 1979</div>
+                        <div class="timeline-content">
+                            <h3>Atmospheric Reentry</h3>
+                            <p>Due to higher than expected solar activity, Skylab's orbit decayed faster than predicted. The Space Shuttle program was delayed, preventing a rescue mission. Ground controllers attempted to control the reentry, with debris falling over the Indian Ocean and Western Australia.</p>
+                            <ul>
+                                <li><strong>Reentry Time:</strong> 16:37 UTC</li>
+                                <li><strong>Debris Path:</strong> Indian Ocean to Western Australia</li>
+                                <li><strong>Ground Impact:</strong> Esperance, Western Australia region</li>
+                                <li><strong>Legacy:</strong> 6 years of groundbreaking space science</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
